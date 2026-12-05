@@ -1,0 +1,21 @@
+# 编译产物
+bin/
+*.exe
+*.exe.config
+
+# 图标（自行提供，不入库）
+*.ico
+
+# 备份
+*.bak
+*.bak_*
+
+# 系统文件
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器
+.vscode/
+.idea/
+*.user

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111615">
+  <title>准星实验室 | 无畏契约灵敏度生成器</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">V<span></span></span><span>准星实验室<small>VALORANT SENS LAB</small></span></div>
+      <nav class="topnav" aria-label="页面导航"><a href="#setup">个人设置</a><a href="#tests">瞄准测试</a><a href="#result">专属灵敏度</a></nav>
+      <span class="top-status"><span class="status-dot"></span> 本地测试工具</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="intro-title">
+        <div><p class="eyebrow">PERSONAL AIM PROFILE <span> / </span> 01</p><h1 id="intro-title">从你的当前值开始，<br><em>校准无畏契约灵敏度。</em></h1><p class="intro-copy">完成全屏测试，分析瞄准轨迹，再比较小幅候选值。结果自动带入下一轮，直到找到表现更稳定的设置。</p></div>
+        <div class="intro-visual" aria-hidden="true"><div class="scope-ring ring-one"></div><div class="scope-ring ring-two"></div><div class="scope-lines"></div><div class="scope-center"></div><span class="visual-label label-top">CALIBRATION / ACTIVE</span><span class="visual-label label-bottom">360° / CONTROL</span></div>
+      </section>
+
+      <section class="setup section-band" id="setup" aria-labelledby="setup-title">
+        <div class="section-heading"><div><p class="eyebrow">01 / PERSONAL INPUT</p><h2 id="setup-title">你的设备与习惯</h2></div><p>先填真实 DPI。所有灵敏度都按这里的 DPI 换算。</p></div>
+        <div class="setup-grid">
+          <label class="field"><span>鼠标 DPI <strong>必填</strong></span><input id="dpi" type="number" min="400" max="3200" step="1" value="800" inputmode="numeric"><small>建议填写鼠标驱动里正在使用的档位，范围 400–3200。</small></label>
+          <label class="field"><span>当前游戏内灵敏度 <strong>必填</strong></span><input id="currentSens" type="number" min="0.05" max="1.5" step="0.001" placeholder="例如 0.350" inputmode="decimal"><small>本轮测试基准；生成的新值会自动带入下一轮。</small></label>
+          <label class="field"><span>可用鼠标垫横向空间</span><select id="pad"><option value="small">小于 30 cm</option><option value="medium" selected>30–45 cm</option><option value="large">大于 45 cm</option></select><small>测量手腕到手肘可实际移动的空间。</small></label>
+          <label class="field"><span>主要瞄准方式</span><select id="style"><option value="hybrid" selected>手臂与手腕混合</option><option value="arm">主要用手臂</option><option value="wrist">主要用手腕</option></select><small>用于控制微调幅度；调整方向参考实际瞄准偏差。</small></label>
+        </div>
+        <div class="choice-row"><span class="choice-label">对局偏好</span><div class="segmented" role="group" aria-label="对局偏好"><button type="button" class="selected" data-role="balanced" aria-pressed="true">均衡</button><button type="button" data-role="precision" aria-pressed="false">架点 / 首发</button><button type="button" data-role="dynamic" aria-pressed="false">拉枪 / 转点</button></div><p id="inputError" class="input-error" role="alert"></p></div>
+      </section>
+
+      <section class="tests section-band" id="tests" aria-labelledby="tests-title">
+        <div class="section-heading"><div><p class="eyebrow">02 / AIM ASSESSMENT</p><h2 id="tests-title">全屏瞄准校准</h2></div><p>建议每轮完成相同的三项测试，方便比较。各项成绩独立保存。</p></div>
+        <div class="calibration-guide"><span>01 当前值测试</span><span>02 小幅候选复测</span><span>03 比较并选优</span><p id="calibrationStage">首次使用请填写游戏内实际灵敏度，随后开始点击测试。</p></div>
+        <div class="test-switch" role="tablist" aria-label="选择测试"><button type="button" role="tab" aria-selected="true" class="active" data-test="grid">01 <span>Aimlabs 式点击</span><small id="gridState">未完成</small></button><button type="button" role="tab" aria-selected="false" data-test="micro">02 <span>微目标精度</span><small id="microState">未完成</small></button><button type="button" role="tab" aria-selected="false" data-test="track">03 <span>动态跟枪</span><small id="trackState">未完成</small></button></div>
+        <div class="test-workspace">
+          <div class="arena-wrap">
+            <div class="arena-head"><div><span class="arena-kicker" id="modeLabel">GRID CLICK / 30 SEC</span><h3 id="modeTitle">Aimlabs 式点击测试</h3></div><div class="timer"><small>剩余时间</small><strong id="timerText">30.0</strong><span>秒</span></div></div>
+            <div class="arena" id="arena" tabindex="0" aria-label="全屏瞄准测试区域"><canvas class="range-scene" id="rangeScene" aria-hidden="true"></canvas><div class="play-hud" id="playHud" hidden><span id="hudMode">GRID CLICK</span><div><strong id="hudScore">0</strong><small>命中</small></div><div><strong id="hudTimer">30.0</strong><small>秒</small></div><span class="hud-exit">Esc 退出</span></div><div class="arena-start" id="arenaStart"><span class="arena-start-cross">+</span><strong id="arenaInstruction">进入全屏，移动视角瞄准目标</strong><small>准星固定中心 · 鼠标控制视角</small><button type="button" id="startButton">进入全屏测试</button></div><div class="target" id="target" hidden></div><div class="crosshair" id="crosshair" hidden><i></i><i></i><i></i><i></i></div><div class="arena-finish" id="arenaFinish" hidden><span>TEST COMPLETE</span><strong id="finishHeadline">测试完成</strong><p id="finishDetail"></p><button type="button" id="retryButton">再测一次</button></div></div>
+            <div class="arena-footer"><span id="modeHint">点击目标；每次命中后会刷新位置。</span><span>鼠标左键 <b>·</b> 实时记录</span></div>
+          </div>
+          <aside class="live-panel" aria-label="实时测试数据"><div class="panel-top"><span>LIVE DATA</span><span class="live-indicator"><i></i> 实时</span></div><div class="live-metric"><small id="primaryLabel">命中目标</small><strong id="primaryValue">0</strong></div><div class="live-metric"><small>命中率 / 覆盖率</small><strong id="accuracyValue">0<sup>%</sup></strong></div><div class="live-metric"><small>平均反应时间</small><strong id="reactionValue">—<sup>ms</sup></strong></div><div class="panel-note"><span class="note-bar"></span><p id="testDescription">大目标随机出现，测量你的点击速度与初步控制能力。</p></div></aside>
+        </div>
+      </section>
+
+      <div class="assessment-actions"><p id="assessmentStatus">每项测试完成后可继续下一项。</p><button type="button" id="nextTestButton" disabled>继续下一项测试</button><a href="#result">查看校准建议</a></div>
+
+      <section class="saved-tests section-band" aria-labelledby="saved-title">
+        <h3 id="saved-title">已保存的测试成绩</h3>
+        <p id="roundStatus" role="status">完成测试后会自动保存各项成绩。</p>
+        <div class="score-table-wrap"><table class="score-table"><thead><tr><th>轮次 / 项目</th><th>测试灵敏度 / DPI</th><th>命中 / 跟随时间</th><th>准确率</th><th>平均用时</th><th>拉过头 / 拉不到</th></tr></thead><tbody id="roundRecords"></tbody></table></div>
+      </section>
+
+      <section class="result section-band" id="result" aria-labelledby="result-title">
+        <div class="section-heading"><div><p class="eyebrow">03 / YOUR SENSITIVITY</p><h2 id="result-title">你的下一轮校准值</h2></div><p>先分析方向，再通过候选测试验证。结果保留三位小数。</p></div>
+        <div class="result-layout">
+          <div class="result-main">
+            <div class="result-placeholder" id="resultPlaceholder"><span class="placeholder-cross">+</span><h3>等待你的测试数据</h3><p>点击测试至少命中 5 次即可生成；完成精度与跟枪测试后，判断更充分。</p><button type="button" id="generateButton" disabled>分析本轮并生成校准值</button></div>
+            <div class="result-data" id="resultData" hidden>
+              <div class="result-topline"><span id="recommendationStatus">校准建议</span><span id="confidenceTag">待测试</span></div>
+              <div class="sens-line"><strong id="sensValue">0.000</strong><button type="button" id="copyButton">复制到游戏</button></div>
+              <div class="change-line"><span id="baseValue">—</span><strong id="changeValue">—</strong><small>已自动带入下一轮测试</small></div>
+              <p class="sens-context">游戏设置 → 通用 → 鼠标 → 灵敏度：瞄准，输入上方数值</p>
+              <div class="result-stats"><div><small>有效 DPI · eDPI</small><strong id="edpiValue">—</strong></div><div><small>约 cm / 360°</small><strong id="cmValue">—</strong></div><div><small>训练场微调参考</small><strong id="rangeValue">—</strong></div></div>
+              <div class="comparison-line"><small>与本次校准起点的测试表现比较</small><strong id="compareValue">—</strong></div>
+              <div class="result-actions"><button type="button" id="regenerateButton">分析本轮并更新建议</button><span id="copyStatus" role="status"></span></div>
+            </div>
+          </div>
+          <div class="result-side"><span class="side-label">WHY THIS VALUE</span><h3>这次为什么调整？</h3><p id="reasonText">分析过冲、落点偏短和跟枪滞后。方向不明确时，比较当前起点附近的候选。</p><p class="evidence-list" id="evidenceList"></p><div class="formula">游戏内灵敏度 <span>=</span> eDPI ÷ 鼠标 DPI</div><small>“对比候选”是待验证的试用值。完成相同测试后再选优，最终请进入游戏训练场确认手感。</small></div>
+        </div>
+        <div class="next-round"><button type="button" id="nextRoundButton">用当前灵敏度继续测试</button><p>新推荐值自动带入下次测试。历史成绩会保留，不同灵敏度的成绩分轮计算。</p></div>
+      </section>
+    </main>
+    <footer><span>准星实验室 / 个人灵敏度校准</span><span>非 Riot Games 或 Aim Lab 官方产品 · 测试数据仅保存在本机浏览器</span></footer>
+  </div>
+  <script src="calibration.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
