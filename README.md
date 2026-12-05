@@ -11,6 +11,7 @@
 | [`lingmindutest/`](./lingmindutest) | HTML / CSS / Vanilla JS | 浏览器鼠标灵敏度与 DPI 校准测试工具 |
 | [`lua-collect/`](./lua-collect) | Lua | 怪物猎人（MHR）常用 Lua 自动化小脚本合集 |
 | [`python-scripts/`](./python-scripts) | Python | 日常实用批量脚本（`awb2txt.py` Whisper 音频转简体文本、`checkName.py`、`copyPng.py`、`delEmptyPlayer.py`、`rename.py`） |
+| [`captions-from-broadcast/`](./captions-from-broadcast) | Python / faster-whisper | 音视频转写与广播字幕对齐生成工具（含自动模型下载、分段对齐与 SRT 处理） |
 
 ## 环境变量说明
 

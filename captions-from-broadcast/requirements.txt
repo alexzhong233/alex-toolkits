@@ -1,0 +1,20 @@
+# 音频转录和比较工具
+faster-whisper>=0.9.0
+pydub>=0.25.1
+
+# 音频处理所需的后端（选择其中一个）
+# 使用ffmpeg
+# 需要先安装: sudo apt-get install ffmpeg (Linux) 或 brew install ffmpeg (Mac)
+# 或
+# 使用libav
+# 需要先安装: sudo apt-get install libav-tools libavcodec-extra
+
+# Python标准库依赖（通常已内置，无需额外安装）
+# argparse>=1.4.0
+# pathlib>=1.0.1
+# re>=2.2.1
+# os>=0.1.0
+# sys>=3.0.0
+# subprocess>=0.0.0
+# difflib>=0.0.0
+# datetime>=4.4
